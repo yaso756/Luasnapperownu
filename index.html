@@ -1,0 +1,712 @@
+<!doctype html>
+<html lang="ar" dir="rtl"
+  ><meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>RawLink — مولّد Loadstring</title
+  ><style>
+    @font-face {
+      font-family: ar;
+      src: url(/a.font);
+      font-weight: 100 900;
+    }
+    @font-face {
+      font-family: en;
+      src: url(/i.font);
+      font-weight: 100 900;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      color: #f4f8ff;
+      background:
+        radial-gradient(ellipse at 50% 39%, #10214080, transparent 60%), #050913;
+      min-height: 100svh;
+      font:
+        16px en,
+        ar,
+        sans-serif;
+      display: flex;
+      flex-direction: column;
+    }
+    button,
+    a {
+      color: inherit;
+    }
+    button,
+    textarea {
+      font: inherit;
+    }
+    button {
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      border: 0;
+      background: none;
+      padding: 0;
+      transition: 0.2s;
+    }
+    button:hover {
+      filter: brightness(1.2);
+    }
+    svg {
+      width: 20px;
+      height: 20px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    header,
+    footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 max(5vw, calc(50vw - 580px));
+      direction: ltr;
+    }
+    header {
+      height: 82px;
+      border-bottom: 1px solid #ffffff0e;
+    }
+    .brand {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -1px;
+      display: flex;
+      align-items: center;
+    }
+    .brand svg {
+      width: 39px;
+      height: 39px;
+      margin-right: 9px;
+      stroke-width: 3;
+      color: #47dcff;
+    }
+    .brand span,
+    .active,
+    a {
+      color: #57d6ff;
+    }
+    #help {
+      direction: rtl;
+      background: #101724;
+      border: 1px solid #253042;
+      border-radius: 11px;
+      padding: 9px 15px;
+      font-size: 14px;
+      font-weight: 500;
+      color: #dbe3ef;
+    }
+    #help svg {
+      width: 18px;
+    }
+    main {
+      margin: auto;
+      width: min(612px, 92%);
+      text-align: center;
+      padding: 45px 0 55px;
+    }
+    h1 {
+      font-size: clamp(30px, 5.5vw, 56px);
+      line-height: 1.4;
+      margin: 0;
+      font-weight: 800;
+    }
+    h1 span {
+      background: linear-gradient(100deg, #4ce8fa, #5091ff);
+      background-clip: text;
+      color: transparent;
+      letter-spacing: -2.6px;
+      font-weight: 770;
+    }
+    p {
+      color: #98a8bf;
+      margin: 5px 0 32px;
+      font-size: 17px;
+      line-height: 1.8;
+    }
+    .card,
+    dialog {
+      background: linear-gradient(130deg, #101b2dfc, #0b1120fc);
+      border: 1px solid #253650;
+      border-radius: 24px;
+      padding: 26px;
+      box-shadow:
+        0 24px 90px #01040b88,
+        inset 0 1px #ffffff06;
+    }
+    nav {
+      background: #070e1b;
+      border: 1px solid #1d283c;
+      border-radius: 13px;
+      padding: 5px;
+      display: flex;
+      margin-bottom: 20px;
+    }
+    nav button {
+      width: 50%;
+      height: 43px;
+      border-radius: 9px;
+      color: #91a1bc;
+      font-weight: 600;
+    }
+    nav .active {
+      background: #132c43;
+      box-shadow: inset 0 0 0 1px #234661;
+      color: #60dcff;
+    }
+    #zone,
+    textarea {
+      width: 100%;
+      height: 238px;
+      border-radius: 16px;
+      background:
+        radial-gradient(ellipse at top, #10335866, transparent 80%), #091322;
+      border: 1.5px dashed #35678c;
+    }
+    #zone {
+      flex-direction: column;
+      gap: 0;
+    }
+    #zone:hover,
+    #zone.drag {
+      border-color: #50dbff;
+      background-color: #11243b;
+    }
+    #art {
+      width: 134px;
+      height: 108px;
+      stroke: none;
+      margin-bottom: 6px;
+      filter: drop-shadow(0 6px 19px #109cff30);
+    }
+    strong {
+      font-size: 18px;
+      font-weight: 600;
+      max-width: 95%;
+      overflow-wrap: anywhere;
+    }
+    strong em {
+      font-style: normal;
+      color: #54d8ff;
+    }
+    small {
+      font-size: 13px;
+      color: #899ab3;
+      margin-top: 10px;
+    }
+    textarea {
+      display: block;
+      resize: none;
+      padding: 20px;
+      direction: ltr;
+      color: #c7eaff;
+      font: 15px/1.7 monospace;
+      outline-color: #43bcff;
+    }
+    .cta {
+      background: linear-gradient(105deg, #53e6f8, #549bff);
+      height: 54px;
+      border-radius: 13px;
+      color: #041227;
+      font-weight: 750;
+      font-size: 17px;
+      width: 100%;
+      margin-top: 22px;
+      box-shadow: 0 5px 25px #298bff20;
+    }
+    .cta:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.08);
+    }
+    .cta svg {
+      stroke-width: 2.1;
+    }
+    .note {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      color: #8695ad;
+      font-size: 13px;
+      margin-top: 19px;
+    }
+    .note svg {
+      width: 16px;
+    }
+    footer {
+      height: 64px;
+      color: #76879f;
+      font-size: 13px;
+      border-top: 1px solid #ffffff0d;
+    }
+    footer span {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    i {
+      background: #46e2ac;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      box-shadow: 0 0 10px #43e7ab77;
+    }
+    canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      pointer-events: none;
+    }
+    dialog {
+      color: white;
+      width: min(420px, 92%);
+      line-height: 2;
+    }
+    dialog::backdrop {
+      background: #01050cd9;
+    }
+    dialog h2 {
+      margin: 0;
+    }
+    ol {
+      padding-right: 23px;
+      color: #bdcce0;
+    }
+    #error {
+      color: #ff9d9d;
+      margin-top: 14px;
+    }
+    #error:empty {
+      display: none;
+    }
+    #result {
+      text-align: left;
+      direction: ltr;
+    }
+    .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #c4d5ec;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .row button {
+      color: #65dfff;
+      direction: rtl;
+      font-size: 14px;
+    }
+    .row svg {
+      width: 16px;
+    }
+    code {
+      display: block;
+      background: #050c18;
+      user-select: all;
+      overflow-wrap: anywhere;
+      color: #dcecff;
+      padding: 17px;
+      border: 1px solid #233450;
+      border-radius: 11px;
+      margin-bottom: 20px;
+      font: 15px/1.7 monospace;
+    }
+    code span {
+      color: #65e5cd;
+    }
+    #result .cta {
+      margin: 0;
+    }
+    [hidden] {
+      display: none !important;
+    }
+    @media (max-width: 600px) {
+      header {
+        height: 68px;
+      }
+      .brand {
+        font-size: 21px;
+      }
+      .brand svg {
+        width: 32px;
+      }
+      #help {
+        padding: 7px 10px;
+        font-size: 13px;
+      }
+      main {
+        padding: 32px 0;
+      }
+      .card {
+        padding: 15px;
+        border-radius: 20px;
+      }
+      h1 {
+        font-size: 8.25vw;
+      }
+      h1 span {
+        letter-spacing: -1.5px;
+      }
+      p {
+        font-size: 14px;
+        margin: 8px 0 23px;
+      }
+      nav {
+        margin-bottom: 15px;
+      }
+      nav button {
+        font-size: 14px;
+      }
+      strong {
+        font-size: 16px;
+      }
+      #zone,
+      textarea {
+        height: 216px;
+      }
+      .cta {
+        margin-top: 15px;
+      }
+      footer {
+        height: 50px;
+        font-size: 11px;
+      }
+    }</style
+  ><body
+    ><canvas></canvas>
+    <header
+      ><div class="brand"
+        ><svg viewBox="0 0 36 36">
+          <path d="M10 9 2 18l8 9M26 9l8 9-8 9M22 4l-8 28" /></svg
+        >Raw<span>Link</span></div
+      ><a
+        href="/keys.html"
+        style="text-decoration: none; font-size: 14px; font-weight: 650"
+        >المفاتيح</a
+      ><button id="help"
+        ><svg viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9.5" />
+          <path d="M9 9a3 3 0 1 1 4.5 2.6Q12 12.4 12 14m0 3h.01" /></svg
+        >طريقة الاستخدام</button
+      ></header
+    >
+    <main
+      ><!--panel-start--><a
+        href="/panels.html"
+        style="
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          background: #102d46;
+          border: 1px solid #306390;
+          padding: 12px;
+          border-radius: 14px;
+          text-decoration: none;
+          font-weight: 650;
+          margin-bottom: 22px;
+        "
+        >إدارة الـ Panels · رفع خاص بمفتاح ←</a
+      ><!--panel-end--><h1 id="title">حوّل ملفك إلى <span>Loadstring</span></h1
+      ><p id="sub"
+        >ارفع سكربت Lua واحصل على رابط Raw قصير وLoadstring جاهز للنسخ.</p
+      >
+      <section class="card" id="form"
+        ><nav
+          ><button id="upload" class="active"
+            ><svg viewBox="0 0 24 24">
+              <path
+                d="M4 15v4q0 2 2 2h12q2 0 2-2v-4M12 15V3m-5 5 5-5 5 5"
+              /></svg
+            >رفع ملف</button
+          ><button id="paste"
+            ><svg viewBox="0 0 24 24">
+              <path d="m6 7-5 5 5 5M18 7l5 5-5 5M15 3 9 21" /></svg
+            >لصق الكود</button
+          ></nav
+        >
+        <input hidden type="file" id="file" accept=".lua,.luau,.txt" /><button
+          id="zone"
+        >
+          <svg id="art" viewBox="0 0 150 120">
+            <defs>
+              <linearGradient id="back" x2="1" y2="1">
+                <stop stop-color="#69edff" />
+                <stop offset="1" stop-color="#1251f2" />
+              </linearGradient>
+              <linearGradient id="front" x2=".25" y2="1">
+                <stop stop-color="#67efff" />
+                <stop offset=".5" stop-color="#219dff" />
+                <stop offset="1" stop-color="#2556ed" />
+              </linearGradient>
+            </defs>
+            <g fill="#6fe8ff">
+              <path
+                d="M19 32q0 7 7 7-7 0-7 7 0-7-7-7 7 0 7-7M124 16q0 9 9 9-9 0-9 9 0-9-9-9 9 0 9-9"
+              />
+              <circle cx="135" cy="76" r="2" />
+              <circle cx="14" cy="83" r="1.6" />
+            </g>
+            <path
+              d="M28 40q0-8 8-8h19l11 10h46q8 0 8 8v48H34Z"
+              fill="url(#back)"
+            />
+            <path d="M33 52h85v44H33z" fill="#193ba9" />
+            <g transform="rotate(9 80 48)">
+              <rect
+                x="52"
+                y="13"
+                width="55"
+                height="72"
+                rx="7"
+                fill="#d8f6ff"
+                stroke="white"
+              />
+              <path
+                stroke="#1177ee"
+                stroke-width="3.5"
+                d="m69 32-7 7 7 7m20-14 7 7-7 7M82 28l-6 22"
+              />
+            </g>
+            <path
+              d="M32 59H117Q125 59 124 67L118 96Q117 103 109 103H41Q33 103 32 96L25 67Q24 59 32 59"
+              fill="url(#front)"
+              stroke="#86ebff"
+              stroke-width="1.2"
+            />
+            <path
+              stroke="white"
+              stroke-width="3.5"
+              d="M75 91V71m-8 8 8-8 8 8"
+            />
+          </svg>
+          <strong id="filename">اسحب ملفك هنا أو <em>اختر ملفًا</em></strong
+          ><small id="detail"
+            >Lua, Luau, TXT &nbsp; • &nbsp; الحد الأقصى 1 MB</small
+          ></button
+        ><textarea
+          hidden
+          spellcheck="false"
+          id="text"
+          placeholder="-- الصق كود Lua هنا"
+          aria-label="كود Lua"
+        ></textarea>
+        <button class="cta" id="submit"
+          ><svg viewBox="0 0 24 24">
+            <path d="M14 2 3 14h8l-1 8 11-12h-8z" /></svg
+          ><span>إنشاء Loadstring</span></button
+        ><div id="error" role="alert"></div
+      ></section>
+      <section class="card" id="result" hidden
+        ><div class="row">Raw URL<button data-copy="url"></button></div
+        ><code><a id="url" target="_blank" rel="noopener"></a></code
+        ><div class="row">Loadstring<button data-copy="loader"></button></div
+        ><code id="loader"
+          >loadstring(game:HttpGet(<span id="link"></span>))()</code
+        ><button id="reset" class="cta">رفع سكربت جديد</button></section
+      >
+      <div class="note"
+        ><svg viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9.5" />
+          <path d="M12 11v5m0-9v.2" /></svg
+        >أي شخص لديه الرابط يمكنه قراءة السكربت.</div
+      ></main
+    >
+    <footer
+      >© 2026 RawLink<span dir="rtl" id="status">RawLink • Lua</span></footer
+    >
+    <dialog
+      ><h2>طريقة الاستخدام</h2
+      ><ol
+        ><li>اختر ملفًا نصيًا أو الصق كود Lua الخاص بك.</li
+        ><li>اضغط «إنشاء Loadstring» لنشر النص دون تشغيله.</li
+        ><li
+          >انسخ رابط Raw لعرض النص، أو انسخ سطر Loadstring لاستخدامه في بيئة
+          تدعمه.</li
+        ></ol
+      >لا ترفع كلمات مرور أو مفاتيح سرية.<button
+        class="cta"
+        onclick="this.parentNode.close()"
+        >فهمت</button
+      ></dialog
+    >
+    <script>
+      const $ = (s) => document.querySelector(s),
+        dlg = $("dialog");
+      $("#help").onclick = () => dlg.showModal();
+      let chosen = null,
+        pasting = false;
+      function mode(b) {
+        pasting = b;
+        $("#zone").hidden = b;
+        $("#text").hidden = !b;
+        $("#upload").classList.toggle("active", !b);
+        $("#paste").classList.toggle("active", b);
+        $("#error").textContent = "";
+        if (b) $("#text").focus();
+      }
+      $("#upload").onclick = () => mode(false);
+      $("#paste").onclick = () => mode(true);
+      const z = $("#zone"),
+        input = $("#file"),
+        orig = $("#filename").innerHTML,
+        info = $("#detail").textContent;
+      function choose(f) {
+        chosen = null;
+        $("#filename").innerHTML = orig;
+        $("#detail").textContent = info;
+        const e = $("#error");
+        e.textContent = "";
+        if (!f) return;
+        if (!/\.(lua|luau|txt)$/i.test(f.name))
+          return (e.textContent = "اختر ملف Lua أو Luau أو TXT");
+        if (!f.size || f.size > 1048576)
+          return (e.textContent = "اختر ملفًا غير فارغ لا يتجاوز 1 MB");
+        chosen = f;
+        $("#filename").textContent = f.name.slice(0, 46);
+        $("#detail").textContent =
+          `${(f.size / 1024).toFixed(2)} KB • اضغط لتغيير الملف`;
+      }
+      z.onclick = () => input.click();
+      input.onchange = () => {
+        choose(input.files[0]);
+        input.value = "";
+      };
+      z.ondragover = (e) => {
+        e.preventDefault();
+        z.classList.add("drag");
+      };
+      z.ondragleave = () => z.classList.remove("drag");
+      z.ondrop = (e) => {
+        e.preventDefault();
+        z.ondragleave();
+        choose(e.dataTransfer.files[0]);
+      };
+      $("#submit").onclick = async () => {
+        const body = pasting ? new Blob([$("#text").value]) : chosen,
+          e = $("#error");
+        if (!body?.size)
+          return (e.textContent = pasting
+            ? "الصق الكود أولًا"
+            : "اختر ملفًا أولًا");
+        if (body.size > 1048576)
+          return (e.textContent = "حجم النص أكبر من 1 MB");
+        e.textContent = "";
+        $("#form").inert = true;
+        $("#submit span").textContent = "جارٍ النشر…";
+        try {
+          let r = await fetch("/api/raw", {
+            method: "POST",
+            headers: { "Content-Type": "application/octet-stream" },
+            body,
+          });
+          if (r.status === 400)
+            return (e.textContent = "تأكد أن الملف نص غير فارغ بترميز UTF-8");
+          if (r.status === 503)
+            return (e.textContent =
+              "اربط مخزن Vercel Blob خاصًا بالمشروع ثم أعد النشر");
+          if (r.status === 502)
+            return (e.textContent =
+              "تعذّر الوصول للتخزين. تحقق من إعدادات Private Blob وسجل Vercel");
+          if (r.status === 429)
+            return (e.textContent = "حاول مرة أخرى بعد دقيقة");
+          if (!r.ok) throw Error();
+          let id = await r.text();
+          if (!/^[\w-]{8}$/.test(id)) throw Error();
+          const url = location.origin + "/" + id;
+          $("#url").href = $("#url").textContent = url;
+          $("#link").textContent = JSON.stringify(url);
+          $("#form").hidden = true;
+          $("#result").hidden = false;
+          $("#title").innerHTML = "سكربتك <span>جاهز</span>";
+          $("#sub").textContent = "تم النشر. انسخ الرابط أو سطر الكود أدناه.";
+        } catch {
+          e.textContent = "تعذّر النشر. تحقق من الاتصال وحاول مرة أخرى.";
+        } finally {
+          $("#form").inert = false;
+          $("#submit span").textContent = "إنشاء Loadstring";
+        }
+      };
+      $("#reset").onclick = () => location.reload();
+      document.querySelectorAll("[data-copy]").forEach((b) => {
+        const label =
+          '<svg viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg>نسخ';
+        b.innerHTML = label;
+        b.onclick = async () => {
+          let n = $("#" + b.dataset.copy);
+          try {
+            await navigator.clipboard.writeText(n.textContent);
+            b.textContent = "تم النسخ ✓";
+          } catch {
+            getSelection().selectAllChildren(n);
+            b.textContent = document.execCommand("copy")
+              ? "تم النسخ ✓"
+              : "انسخ النص المحدد";
+          }
+          setTimeout(() => (b.innerHTML = label), 1800);
+        };
+      });
+      function draw() {
+        const c = $("canvas"),
+          g = c.getContext("2d"),
+          w = innerWidth,
+          h = innerHeight;
+        c.width = w * 2;
+        c.height = h * 2;
+        g.scale(2, 2);
+        for (let s of [0, 1]) {
+          g.save();
+          if (s) {
+            g.translate(w, 0);
+            g.scale(-1, 1);
+          }
+          const a = g.createLinearGradient(0, 0, w * 0.48, 0);
+          a.addColorStop(0, s ? "#4468ff" : "#0daaff");
+          a.addColorStop(0.33, s ? "#428fff" : "#14ddff");
+          a.addColorStop(1, "#0642ed00");
+          g.strokeStyle = a;
+          for (let i = 0; i < 45; i++) {
+            let t = i / 44;
+            g.globalAlpha = 0.14 + 0.25 * t;
+            g.lineWidth = 0.8;
+            g.beginPath();
+            g.moveTo(-2, h * ((s ? 0.36 : 0.43) + 0.23 * t));
+            g.bezierCurveTo(
+              w * 0.14,
+              h * (0.76 - 0.29 * t),
+              w * 0.22,
+              h * (0.29 + 0.53 * t),
+              w * 0.5,
+              h * 0.57,
+            );
+            g.stroke();
+          }
+          g.restore();
+        }
+        for (let i = 0; i < 170; i++) {
+          g.globalAlpha = Math.random() * 0.55;
+          g.fillStyle = "#64cfff";
+          g.beginPath();
+          g.arc(
+            Math.random() * w,
+            Math.random() * h,
+            Math.random() * 1.35,
+            0,
+            7,
+          );
+          g.fill();
+        }
+      }
+      draw();
+      onresize = draw;
+    </script></body
+  ></html
+>

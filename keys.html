@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="ar" dir="rtl"
+  ><meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>RawLink | المفاتيح</title
+  ><style>
+    @font-face {
+      font-family: r;
+      src: url(/a.font);
+      font-weight: 100 900;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      background:
+        radial-gradient(ellipse at top, #11284a, transparent 68%), #050913;
+      min-height: 100vh;
+      margin: 0;
+      color: #edf6ff;
+      font:
+        16px/1.8 r,
+        Arial,
+        sans-serif;
+    }
+    header,
+    main {
+      width: min(94%, 540px);
+      margin: auto;
+    }
+    header,
+    nav,
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    header {
+      justify-content: space-between;
+      padding: 30px 5px 45px;
+    }
+    a {
+      color: #62dbff;
+      text-decoration: none;
+    }
+    b {
+      font: 800 24px Arial;
+    }
+    h1 {
+      text-align: center;
+      margin: 0 0 22px;
+      font-size: 34px;
+    }
+    section {
+      background: #0e182a;
+      border: 1px solid #283c58;
+      border-radius: 24px;
+      padding: 22px;
+      box-shadow: 0 30px 90px #0004;
+    }
+    button,
+    input,
+    select {
+      font: inherit;
+      color: inherit;
+      border: 1px solid #273955;
+      border-radius: 11px;
+      background: #081222;
+      padding: 10px;
+      min-width: 0;
+    }
+    button {
+      cursor: pointer;
+      flex: 1;
+      font-weight: 600;
+    }
+    button:hover,
+    .on {
+      color: #65e4ff;
+      border-color: #327ca8;
+      background: #122e46;
+    }
+    nav {
+      margin-bottom: 20px;
+    }
+    input:not([type="checkbox"]),
+    select {
+      width: 100%;
+      direction: ltr;
+      margin: 6px 0 12px;
+      font: 15px monospace;
+      height: 48px;
+    }
+    select {
+      font: inherit;
+      direction: rtl;
+    }
+    input:focus {
+      outline: 1px solid #43ccff;
+    }
+    .go {
+      width: 100%;
+      background: linear-gradient(105deg, #53e6f8, #549bff);
+      color: #051828;
+      margin: 12px 0;
+    }
+    .row button {
+      font-size: 14px;
+    }
+    p,
+    label,
+    small {
+      font-size: 14px;
+      color: #b1c2d9;
+    }
+    #msg {
+      white-space: pre-line;
+      color: #64e6c8;
+      margin-top: 12px;
+    }
+    #msg:empty {
+      display: none;
+    }
+    .danger {
+      color: #ff9baf;
+    }
+    small {
+      display: block;
+      text-align: center;
+      margin: 16px auto;
+    }
+    input[type="checkbox"] {
+      accent-color: #58ddff;
+    }
+    button:disabled {
+      opacity: 0.6;
+    }</style
+  ><header
+    ><a href="/">العودة للرئيسية ←</a><a href="/"><b>RawLink</b></a></header
+  ><main
+    ><!--panel-start--><a
+      style="display: block; text-align: center"
+      href="/panels.html"
+      >ربط مفتاح بملف خاص ←</a
+    ><!--panel-end--><h1>مفاتيح التفعيل</h1
+    ><section
+      ><nav
+        ><button id="user" class="on">تفعيل مفتاح</button
+        ><button id="owner">إدارة المفاتيح</button></nav
+      ><label for="key">مفتاح الترخيص</label
+      ><input
+        id="key"
+        spellcheck="false"
+        autocomplete="off"
+        placeholder="KINGMOR-XXXXXX-XXXXXX-XXXXXX" /><div id="activate"
+        ><p
+          >أول تفعيل يربط المفتاح بهذا المتصفح. مسح بيانات الموقع أو تغيير
+          المتصفح يحتاج لفك الارتباط من المسؤول.</p
+        ><label
+          ><input type="checkbox" id="ok" /> أوافق على حفظ معرّف عشوائي في
+          المتصفح وإرساله للتحقق من الترخيص. لا يتم جمع بصمة الجهاز.</label
+        ><button class="go" data-act="activate">تفعيل أو تحقّق</button></div
+      ><div id="admin" hidden
+        ><div class="row"
+          ><button id="gen">توليد مفتاح</button
+          ><button id="copy">نسخ المفتاح</button></div
+        ><p
+          >الصق مفتاح البوت أو ولّد مفتاحًا واحفظ نسخته قبل التسجيل. لا يوجد
+          استيراد تلقائي من البوت.</p
+        ><label
+          >رمز الإدارة<input
+            type="password"
+            autocomplete="off"
+            id="pass" /></label
+        ><label
+          >الصلاحية من تاريخ التسجيل<select id="days"
+            ><option value="0">بدون انتهاء</option
+            ><option value="1">يوم</option
+            ><option value="7">أسبوع</option
+            ><option value="30">30 يومًا</option
+            ><option value="365">سنة</option></select
+          ></label
+        ><button class="go" data-act="create">تسجيل المفتاح</button
+        ><div class="row"
+          ><button data-act="status">السجل</button
+          ><button data-act="reset">فك الربط</button
+          ><button class="danger" data-act="revoke">إلغاء نهائي</button></div
+        ></div
+      ><div role="status" id="msg"></div></section
+    ><small
+      >الترخيص مستقل عن روابط Raw العامة ولا يقيّد الوصول إليها.</small
+    ></main
+  ><script>
+    const $ = (id) => document.getElementById(id),
+      msg = (s, b = false) => {
+        $("msg").style.color = b ? "#ff9baf" : "#64e6c8";
+        $("msg").textContent = s;
+      };
+    function tab(a) {
+      $("admin").hidden = !a;
+      $("activate").hidden = a;
+      $("user").classList.toggle("on", !a);
+      $("owner").classList.toggle("on", a);
+      $("pass").value = "";
+      msg("");
+    }
+    $("owner").onclick = () => tab(true);
+    $("user").onclick = () => tab(false);
+    const rnd = (n) =>
+      Array.from(crypto.getRandomValues(new Uint8Array(n)), (x) =>
+        x.toString(16).padStart(2, "0"),
+      ).join("");
+    $("gen").onclick = () => {
+      $("key").value =
+        "KINGMOR-" + rnd(9).toUpperCase().match(/.{6}/g).join("-");
+      msg("انسخ المفتاح ثم سجّله");
+    };
+    $("copy").onclick = async () => {
+      try {
+        await navigator.clipboard.writeText($("key").value);
+        msg("تم النسخ");
+      } catch {
+        $("key").select();
+      }
+    };
+    $("key").oninput = () => msg("");
+    const date = (n) => new Date(n).toLocaleString("ar-EG");
+    document.querySelectorAll("[data-act]").forEach(
+      (b) =>
+        (b.onclick = async () => {
+          const action = b.dataset.act,
+            key = $("key").value.trim().toUpperCase();
+          if (!key) return msg("Invalid Key", true);
+          const headers = { "Content-Type": "application/json" };
+          let device;
+          b.disabled = true;
+          try {
+            if (action === "activate") {
+              if (!$("ok").checked)
+                return msg("وافق على ربط المتصفح أولًا", true);
+              device = localStorage.getItem("rl-install") || rnd(32);
+              localStorage.setItem("rl-install", device);
+            } else {
+              headers.Authorization = "Bearer " + $("pass").value.trim();
+              if (
+                ["reset", "revoke"].includes(action) &&
+                !confirm(b.textContent + "؟ " + key)
+              )
+                return;
+            }
+            msg("جارٍ التحقق…");
+            const r = await fetch("/api/license", {
+              method: "POST",
+              headers,
+              body: JSON.stringify({
+                key,
+                action,
+                days: Number($("days").value),
+                device,
+              }),
+            });
+            const { message, info: i } = await r.json();
+            let text = message;
+            if (i) {
+              text +=
+                "\n" +
+                (i.disabled
+                  ? "ملغى"
+                  : i.expires && i.expires < Date.now()
+                    ? "منتهي"
+                    : i.bound
+                      ? "مرتبط"
+                      : "غير مرتبط") +
+                " • " +
+                (i.expires ? date(i.expires) : "بدون انتهاء") +
+                "\n" +
+                i.history
+                  .map(
+                    (h) =>
+                      ({
+                        create: "تسجيل",
+                        activate: "تفعيل",
+                        reset: "فك الربط",
+                        revoke: "إلغاء",
+                      })[h.action] +
+                      " — " +
+                      date(h.time),
+                  )
+                  .join("\n");
+            }
+            msg(text, !r.ok);
+          } catch {
+            msg("تحقق من الاتصال والسماح بتخزين بيانات المتصفح", true);
+          } finally {
+            b.disabled = false;
+          }
+        }),
+    );
+  </script></html
+>

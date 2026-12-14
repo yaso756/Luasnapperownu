@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="ar" dir="rtl"
+  ><meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><meta name="referrer" content="no-referrer" /><title>RawLink • Panels</title
+  ><style>
+    @font-face {
+      font-family: r;
+      src: url(/a.font);
+      font-weight: 100 900;
+    }
+    @font-face {
+      font-family: i;
+      src: url(/i.font);
+      font-weight: 100 900;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: #eef6ff;
+      background:
+        radial-gradient(ellipse 70% 65% at 50% 12%, #12284b, transparent),
+        #050913;
+      font:
+        16px/1.6 i,
+        r,
+        sans-serif;
+    }
+    a {
+      color: #64dcff;
+      text-decoration: none;
+    }
+    header,
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    header {
+      direction: ltr;
+      justify-content: space-between;
+      width: min(92%, 1050px);
+      height: 74px;
+      margin: auto;
+    }
+    header b {
+      color: white;
+      font-size: 23px;
+      letter-spacing: -1px;
+    }
+    main {
+      margin: 22px auto 60px;
+      width: min(94%, 600px);
+    }
+    h1 {
+      text-align: center;
+      font-size: 34px;
+      margin: 0;
+    }
+    span {
+      color: #5edaff;
+    }
+    p {
+      text-align: center;
+      color: #a8bbd6;
+      font-size: 15px;
+      margin: 6px 0 20px;
+    }
+    section {
+      border: 1px solid #263c5a;
+      background: linear-gradient(135deg, #101e33, #0a1120);
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: 0 18px 80px #0005;
+    }
+    .row > * {
+      flex: 1;
+      min-width: 0;
+    }
+    label {
+      display: block;
+      color: #c4d4eb;
+      font-size: 14px;
+      margin-bottom: 14px;
+    }
+    input:not([type="checkbox"]),
+    select,
+    button,
+    pre {
+      border: 1px solid #294362;
+      background: #070f1e;
+      color: white;
+      border-radius: 11px;
+      padding: 11px;
+      width: 100%;
+      font: inherit;
+    }
+    input:not([type="checkbox"]) {
+      direction: ltr;
+      font: 14px monospace;
+      margin-top: 5px;
+      height: 46px;
+    }
+    input[type="file"]::file-selector-button {
+      background: #154566;
+      color: #72e0ff;
+      border: none;
+      border-radius: 6px;
+      padding: 5px 9px;
+      cursor: pointer;
+    }
+    select {
+      margin-top: 5px;
+    }
+    button {
+      cursor: pointer;
+      background: #122b44;
+      color: #78e2ff;
+      font-size: 15px;
+      font-weight: 650;
+    }
+    button:hover {
+      border-color: #57d7ff;
+    }
+    button:disabled {
+      opacity: 0.5;
+    }
+    .primary {
+      background: linear-gradient(105deg, #52e4fa, #579eff);
+      color: #031425;
+      border: 0;
+    }
+    hr {
+      border: 0;
+      border-top: 1px solid #273953;
+      margin: 21px 0;
+    }
+    small {
+      display: block;
+      margin: 9px 0;
+      color: #9aaec7;
+      font-size: 13px;
+    }
+    pre {
+      direction: ltr;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      color: #89eaff;
+      font: 14px/1.8 monospace;
+      user-select: all;
+    }
+    #msg {
+      margin: 12px 0;
+      text-align: center;
+      font-size: 15px;
+    }
+    #msg:empty {
+      display: none;
+    }
+    #badge {
+      text-align: center;
+      direction: ltr;
+      font: 14px monospace;
+      color: #6cdfed;
+      overflow-wrap: anywhere;
+      margin: 12px 0 18px;
+    }
+    input:focus {
+      outline: 1px solid #51cefe;
+    }
+    @media (max-width: 520px) {
+      section {
+        padding: 15px;
+      }
+      h1 {
+        font-size: 28px;
+      }
+      .fields {
+        display: block;
+      }
+      main {
+        margin-top: 10px;
+      }
+      button {
+        font-size: 14px;
+        padding: 10px 6px;
+      }
+    }</style
+  ><header
+    ><a href="/"
+      ><b><span>&lt;/&gt;</span> Raw<span>Link</span></b></a
+    ><a href="/keys.html">سجل المفاتيح وإلغاؤها ←</a></header
+  ><main
+    ><h1 id="heading">إدارة <span>Panels</span></h1
+    ><p id="intro"
+      >ارفع ملفًا خاصًا، ثم اربط به مفتاحًا. الرابط ثابت حتى لو غيّرت الملف.</p
+    ><section
+      ><div id="manage"
+        ><label
+          >رمز الإدارة<input
+            type="password"
+            id="pass"
+            autocomplete="off"
+            placeholder="••••••••••••" /></label
+        ><div class="row fields"
+          ><label
+            >رقم السيرفر · Guild<input
+              id="guild"
+              inputmode="numeric"
+              placeholder="123456789012345678" /></label
+          ><label
+            >اسم اللوحة · Panel<input
+              id="panel"
+              placeholder="premium"
+              maxlength="48" /></label></div
+        ><label
+          >الملف الخاص · Lua / Luau / TXT<input
+            id="file"
+            type="file"
+            accept=".lua,.luau,.txt" /></label
+        ><div class="row"
+          ><button data-act="publish">إنشاء لوحة</button
+          ><button data-act="update">تحديث الملف</button></div
+        ><small
+          >لو اللوحة موجودة، أدخل رقم السيرفر واسمها فقط لإضافة مفتاح آخر.
+          التحديث يغيّر الملف لكل أصحاب المفاتيح.</small
+        ><hr /></div
+      ><div id="badge" hidden></div
+      ><label
+        >مفتاح الترخيص<input
+          id="key"
+          autocomplete="off"
+          spellcheck="false"
+          placeholder="LUASNAPPER-XXXXXXXX-XXXXXXXX" /></label
+      ><div id="grant"
+        ><div class="row"
+          ><button id="gen">توليد مفتاح</button
+          ><select aria-label="مدة المفتاح الجديد" id="days"
+            ><option value="0">بدون انتهاء</option
+            ><option value="1">يوم</option
+            ><option value="7">أسبوع</option
+            ><option value="30">30 يومًا</option
+            ><option value="365">سنة</option></select
+          ></div
+        ><small
+          >أو الصق مفتاح البوت يدويًا. المدة تخص المفاتيح الجديدة فقط. احفظ
+          المفتاح قبل المغادرة.</small
+        ><button class="primary" data-act="grant"
+          >ربط المفتاح وإظهار الرابط</button
+        ></div
+      ><div id="receive" hidden
+        ><label
+          ><input id="ok" type="checkbox" /> أوافق على حفظ معرّف عشوائي في هذا
+          المتصفح وإرساله للتحقق. التفعيل الأول يربط المفتاح بهذا
+          المتصفح.</label
+        ><button class="primary" data-act="download"
+          >تحقق وتنزيل الملف</button
+        ></div
+      ><div id="msg" role="status"></div
+      ><div id="result" hidden>
+        <pre id="output"></pre
+        ><button id="copy">نسخ المفتاح والرابط معًا</button></div
+      ></section
+    ><p style="font-size: 13px; margin: 16px"
+      >ملفات اللوحات منفصلة عن روابط Raw العامة. لا يُشغّل الموقع الملفات.</p
+    ></main
+  ><script>
+    const $ = (s) => document.getElementById(s),
+      params = new URLSearchParams(location.search),
+      client = params.has("panel") || params.has("guild"),
+      hex = (n) =>
+        Array.from(crypto.getRandomValues(new Uint8Array(n)), (v) =>
+          v.toString(16).padStart(2, "0"),
+        ).join(""),
+      note = (t, b = false) => {
+        $("msg").style.color = b ? "#ff9dab" : "#79f0c9";
+        $("msg").textContent = t;
+      },
+      clearResult = () => {
+        $("result").hidden = true;
+        $("output").textContent = "";
+        note("");
+      };
+    if (client) {
+      $("heading").textContent = "تنزيل ملف خاص";
+      $("intro").textContent = "أدخل المفتاح الذي وصلك مع الرابط.";
+      $("manage").hidden = $("grant").hidden = true;
+      $("receive").hidden = $("badge").hidden = false;
+      $("guild").value = params.get("guild") || "";
+      $("panel").value = params.get("panel") || "";
+      $("badge").textContent = $("guild").value + " / " + $("panel").value;
+    }
+    document
+      .querySelectorAll("input,select")
+      .forEach((n) => (n.oninput = clearResult));
+    $("gen").onclick = () => {
+      clearResult();
+      $("key").value = ("LUASNAPPER-" + hex(4) + "-" + hex(4)).toUpperCase();
+    };
+    $("copy").onclick = async () => {
+      try {
+        await navigator.clipboard.writeText($("output").textContent);
+        note("تم النسخ");
+      } catch {
+        getSelection().selectAllChildren($("output"));
+        note("انسخ النص المحدد يدويًا");
+      }
+    };
+    document.querySelectorAll("[data-act]").forEach(
+      (btn) =>
+        (btn.onclick = async () => {
+          clearResult();
+          const action = btn.dataset.act,
+            panel = $("panel").value.trim(),
+            guild = $("guild").value.trim(),
+            key = $("key").value.trim().toUpperCase(),
+            headers = { "Content-Type": "application/json" },
+            body = { action, guild, panel, key, days: Number($("days").value) };
+          if (!/^\d{5,22}$/.test(guild) || !/^[a-zA-Z0-9_-]{1,48}$/.test(panel))
+            return note("أدخل رقم السيرفر واسم لوحة إنجليزي بدون مسافات", true);
+          if (!client) {
+            if (!$("pass").value.trim()) return note("أدخل رمز الإدارة", true);
+            headers.Authorization = "Bearer " + $("pass").value.trim();
+          }
+          if (
+            action === "update" &&
+            !confirm("تحديث الملف لكل مستخدمي " + panel + "؟")
+          )
+            return;
+          document.querySelector("section").inert = true;
+          try {
+            if (action === "download") {
+              if (!$("ok").checked)
+                return note("وافق على ربط المتصفح أولًا", true);
+              body.device = localStorage.getItem("rl-install") || hex(32);
+              localStorage.setItem("rl-install", body.device);
+            }
+            if (["publish", "update"].includes(action)) {
+              const f = $("file").files[0];
+              if (
+                !f ||
+                !f.size ||
+                f.size > 1048576 ||
+                !/[.](lua|luau|txt)$/i.test(f.name)
+              )
+                return note("اختر ملفًا نصيًا حتى 1 MB", true);
+              body.file = await new Promise((resolve, reject) => {
+                const r = new FileReader();
+                r.onload = () => resolve(r.result.split(",")[1]);
+                r.onerror = reject;
+                r.readAsDataURL(f);
+              });
+            }
+            note("جارٍ التحقق…");
+            const r = await fetch("/api/license", {
+              method: "POST",
+              headers,
+              body: JSON.stringify(body),
+            });
+            if (
+              action === "download" &&
+              r.ok &&
+              r.headers
+                .get("content-type")
+                ?.includes("application/octet-stream")
+            ) {
+              const a = document.createElement("a");
+              a.href = URL.createObjectURL(await r.blob());
+              a.download = panel + ".txt";
+              document.body.append(a);
+              a.click();
+              a.remove();
+              setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+              return note("تم التحقق وطلب تنزيل الملف");
+            }
+            const j = await r.json();
+            note(j.message, !r.ok);
+            if (r.ok && action === "grant") {
+              $("output").textContent =
+                'script_key = "' +
+                key +
+                '"\n\n' +
+                location.origin +
+                "/panels.html?" +
+                new URLSearchParams({ guild, panel });
+              $("result").hidden = false;
+              $("result").scrollIntoView({ block: "nearest" });
+            }
+          } catch {
+            note(
+              "تعذر إكمال الطلب. تحقق من الاتصال والسماح بتخزين بيانات الموقع.",
+              true,
+            );
+          } finally {
+            document.querySelector("section").inert = false;
+          }
+        }),
+    );
+  </script></html
+>
